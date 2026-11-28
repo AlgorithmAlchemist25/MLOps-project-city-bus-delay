@@ -1,0 +1,40 @@
+# Configuration for MP156 - City Bus Delay Prediction (Jaipur)
+
+project:
+  group_id: G166
+  problem_id: MP156
+  name: city-bus-delay-jaipur
+
+data:
+  train_path: data/raw/train.csv
+  later_path: data/raw/later.csv
+  holdout_path: data/raw/holdout_features.csv
+  target_column: delay_min
+  id_column: record_id
+  date_column: date
+  group_column: depot_zone
+  numeric_features:
+    - route_km
+    - stops
+    - passengers
+    - hour
+    - temp_c
+    - driver_exp_yr
+  categorical_features:
+    - weather
+    - depot_zone
+
+model:
+  artifact_path: models/model.joblib
+  mlflow_tracking_uri: sqlite:///mlflow.db
+  mlflow_experiment_name: mp156-jaipur-bus-delay
+  registered_model_name: mp156-bus-delay-model
+  random_state: 42
+
+monitoring:
+  psi_bins: 10
+  retrain_split_ratio: 0.70
+  promotion_mae_improvement: 0.15
+
+predictions:
+  holdout_output_path: predictions/holdout_predictions.csv

@@ -1,0 +1,29 @@
+# Python virtual environments and cache
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Raw datasets tracked by DVC (holdout_features.csv is kept in git)
+data/raw/train.csv
+data/raw/later.csv
+
+# DVC local cache and temp files
+.dvc/tmp/
+.dvc/cache/
+
+# MLflow local artifact folders (keep mlflow.db in git!)
+mlruns/
+mlartifacts/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
