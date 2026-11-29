@@ -1,63 +1,71 @@
+
 # MP156 findings --- fill in every value, keep every key.
 # The marking tool reads this file. Write null only where the comment says so.
 # Use the exact column names and group values from your data files.
 
-group_id: "G166"          # your group id, e.g. "G042"
+group_id: "G166"
 problem_id: "MP156"
 
 data_issues:
-  # For each of the 7 kinds: present: true or false.
-  # If present is false, leave the other values as null.
   leaking_column:
     present: false
-    column: null           # the column that must not be used as a feature
+    column: null
+
   unit_mixup:
     present: true
-    column: driver_exp_yr  # the column recorded in a different unit
-    group_value: East      # the value of depot_zone whose rows are affected
-    factor: 12             # wrong value = right value x factor
+    column: driver_exp_yr
+    group_value: East
+    factor: 12
+
   sentinel_value:
     present: true
     column: stops
-    value: 999             # the special number typed instead of a blank
-    count: 74              # how many rows have it
+    value: 999
+    count: 74
+
   duplicate_rows:
     present: true
-    count: 48              # number of EXTRA copies (rows you would delete)
+    count: 48
+
   stuck_sensor:
     present: true
     column: hour
-    start_date: "2026-02-24" # first date with the stuck value, YYYY-MM-DD
-    end_date: "2026-03-13"   # last date with the stuck value, YYYY-MM-DD
+    start_date: "2026-02-24"
+    end_date: "2026-03-13"
+
   target_typos:
     present: false
-    count: null            # rows whose target was typed 10 times too big
+    count: null
+
   spelling_variants:
     present: false
     column: null
-    true_levels: null      # how many real categories there are after cleaning
+    true_levels: null
 
 tracking:
   experiment_name: mp156-jaipur-bus-delay
   best_run_id: c9d81c522da8453aaa6044054c99a4a9
   registered_model_name: mp156-bus-delay-model
-  champion_version: 1
+  champion_version: 2
 
+  monitoring:
+    psi:
+      route_km: 0.063372
+      stops: 0.070908
+      passengers: 5.530472
+      hour: 0.027522
+      temp_c: 0.013003
+      driver_exp_yr: 0.029996
 
-monitoring:
-  psi:                     # cleaned train.csv vs later.csv, 10 bins
-    route_km: null
-    stops: null
-    passengers: null
-    hour: null
-    temp_c: null
-    driver_exp_yr: null
-  most_drifted_feature: null
-  mae_by_group:            # v1 on later.csv, per value of depot_zone
-    'North': null
-    'South': null
-    'East': null
-  worst_served_group: null
-  mae_v1_on_check: null    # v1 on the last 30% of later.csv (by date)
-  mae_v2_on_check: null    # v2 on the same rows
-  decision: null           # promote or keep
+    most_drifted_feature: passengers
+
+    mae_by_group:
+      East: 2.4234
+      North: 13.3818
+      South: 2.5605
+
+    worst_served_group: North
+    mae_v1_on_check: 7.6444
+    mae_v2_on_check: 4.3582
+    decision: promote
+    v2_registered_version: 2

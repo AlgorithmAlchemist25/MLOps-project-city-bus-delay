@@ -10,3 +10,4 @@ httpx==0.28.1
 PyYAML==6.0.3
 joblib==1.5.3
 cloudpickle==3.1.2
+dvc==3.67.1
