@@ -48,24 +48,24 @@ tracking:
   registered_model_name: mp156-bus-delay-model
   champion_version: 2
 
-  monitoring:
-    psi:
-      route_km: 0.063372
-      stops: 0.070908
-      passengers: 5.530472
-      hour: 0.027522
-      temp_c: 0.013003
-      driver_exp_yr: 0.029996
+monitoring:
+  psi:
+    route_km: 0.063372
+    stops: 0.070908
+    passengers: 5.530472
+    hour: 0.027522
+    temp_c: 0.013003
+    driver_exp_yr: 0.029996
 
-    most_drifted_feature: passengers
+  most_drifted_feature: passengers
 
-    mae_by_group:
-      East: 2.4234
-      North: 13.3818
-      South: 2.5605
+  mae_by_group:
+    East: 2.4234
+    North: 13.3818
+    South: 2.5605
 
-    worst_served_group: North
-    mae_v1_on_check: 7.6444
-    mae_v2_on_check: 4.3582
-    decision: promote
-    v2_registered_version: 2
+  worst_served_group: North
+  mae_v1_on_check: 7.6444
+  mae_v2_on_check: 4.3582
+  decision: promote
+  v2_registered_version: 2

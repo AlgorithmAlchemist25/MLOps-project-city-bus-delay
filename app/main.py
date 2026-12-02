@@ -27,6 +27,8 @@ class BusTrip(BaseModel):
     weather: str
     depot_zone: str
 
+    model_config = {"extra": "forbid"}
+
 
 @app.get("/health")
 def health():
