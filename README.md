@@ -252,7 +252,7 @@ By the end of the project, we aim to deliver:
 
 ## 12. Project Status
 
-**Status:** In Progress
+**Status:** completed
 
 This repository is being developed as part of the SCSE3040 MLOps mini project. Each stage will be implemented, tested, and documented as the project progresses.
 
