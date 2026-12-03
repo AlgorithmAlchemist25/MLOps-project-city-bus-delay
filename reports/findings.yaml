@@ -68,4 +68,3 @@ monitoring:
   mae_v1_on_check: 7.6444
   mae_v2_on_check: 4.3582
   decision: promote
-  v2_registered_version: 2
